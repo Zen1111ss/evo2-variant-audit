@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evo2-audit"
+version = "0.0.1"
+description = "Auditing DNA foundation model variant predictions with sparse autoencoders"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pandas",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+gpu = ["torch", "huggingface_hub"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

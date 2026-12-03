@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Large or downloaded data (never commit)
+data/raw/
+data/processed/
+*.fa
+*.fasta
+*.fa.gz
+*.vcf
+*.vcf.gz
+*.bed.gz
+*.2bit
+
+# Model weights, activations, caches
+checkpoints/
+activations/
+*.pt
+*.pth
+*.safetensors
+*.npy
+*.npz
+*.h5
+*.parquet
+
+# Cluster job output
+slurm-*.out
+logs/
+
+# Results: keep folder, ignore bulky files
+results/*
+!results/.gitkeep
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

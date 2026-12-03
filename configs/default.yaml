@@ -1,0 +1,12 @@
+# Default run settings. Override per experiment with a copy of this file.
+model:
+  name: evo2_7b          # evo2_1b_base for quick tests
+  sae_layer: 26          # layer of the public Goodfire SAE
+window:
+  length: 8192           # DNA letters around each variant
+genome:
+  build: GRCh38
+paths:
+  data_dir: data
+  results_dir: results
+seed: 0
