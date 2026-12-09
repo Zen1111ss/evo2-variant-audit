@@ -34,7 +34,10 @@ pip install -U pip wheel setuptools
 # 1) PyTorch built for CUDA 12.8 (versions from the Evo 2 README).
 pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cu128
 
-# 2) Flash Attention. Usually a prebuilt wheel is found; if it starts compiling
+# 2) Flash Attention. Its installer imports these itself (--no-build-isolation
+#    means they must already be in the environment).
+pip install psutil ninja packaging
+# Flash Attention. Usually a prebuilt wheel is found; if it starts compiling
 #    from source it can take 30+ min and needs CUDA nvcc on the PATH.
 pip install flash-attn==2.8.0.post2 --no-build-isolation
 
