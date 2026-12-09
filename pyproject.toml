@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "evo2-audit"
-version = "0.0.1"
+version = "0.1.0"
 description = "Auditing DNA foundation model variant predictions with sparse autoencoders"
 readme = "README.md"
 license = {text = "MIT"}
@@ -13,11 +13,17 @@ dependencies = [
     "numpy",
     "pandas",
     "pyyaml",
+    "openpyxl",
+    "matplotlib",
 ]
 
 [project.optional-dependencies]
 dev = ["pytest"]
-gpu = ["torch", "huggingface_hub"]
+# torch + evo2 are installed by scripts/setup_env.sh (CUDA-specific builds)
+gpu = ["huggingface_hub"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

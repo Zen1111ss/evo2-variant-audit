@@ -1,11 +1,12 @@
 # Default run settings. Override per experiment with a copy of this file.
 model:
-  name: evo2_7b          # evo2_1b_base for quick tests
-  sae_layer: 26          # layer of the public Goodfire SAE
+  name: evo2_7b          # scoring model; Phase 0 checks whether evo2_7b_262k is needed instead
+  sae_model: evo2_7b_262k  # model Arc's SAE notebook pairs with the Goodfire SAE
+  sae_layer: blocks.26   # hook point of the public Goodfire SAE
 window:
   length: 8192           # DNA letters around each variant
 genome:
-  build: GRCh38
+  build: GRCh38          # BRCA1 Phase 0 reproduction uses GRCh37 (hg19), as Arc did
 paths:
   data_dir: data
   results_dir: results

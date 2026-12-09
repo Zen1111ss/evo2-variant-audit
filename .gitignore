@@ -40,3 +40,9 @@ results/*
 .DS_Store
 .vscode/
 .idea/
+
+# Phase 0: keep small JSON summaries in git, ignore the rest of results/
+!results/summaries/
+results/summaries/*
+!results/summaries/*.json
+.hf_cache/

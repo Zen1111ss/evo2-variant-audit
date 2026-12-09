@@ -8,7 +8,7 @@ autoencoders (SAEs) to find which internal features drive its wrong predictions,
 whether switching those features off fixes them, and turns the result into a
 per-prediction **reliability flag**.
 
-> Status: early setup (Phase 0). Nothing here is ready for clinical use.
+> Status: Phase 0 code ready to run on a GPU (see [docs/phase0.md](docs/phase0.md)). Nothing here is ready for clinical use.
 
 ## Plan
 
@@ -25,6 +25,7 @@ per-prediction **reliability flag**.
 ```
 configs/     run settings (model, layers, window size, paths)
 data/        how to obtain each dataset (data itself is not committed)
+docs/        run guides and notes
 notebooks/   exploration
 results/     outputs (bulky files ignored by git)
 scripts/     command-line entry points and cluster job files
@@ -42,8 +43,17 @@ pip install -e ".[dev]"
 pytest
 ```
 
-Running Evo 2 itself needs a large GPU (A100/H100 class for the 7B model) and the
-[Evo 2 package](https://github.com/ArcInstitute/evo2); see `scripts/` once Phase 0 lands.
+Running Evo 2 itself needs an Ampere-or-newer NVIDIA GPU and the
+[Evo 2 package](https://github.com/ArcInstitute/evo2). Full cluster guide:
+[docs/phase0.md](docs/phase0.md).
+
+```bash
+bash scripts/setup_env.sh && conda activate evo2
+bash scripts/download_brca1.sh
+python scripts/01_smoke_test.py --model evo2_7b           # does it run?
+python scripts/02_brca1_zero_shot.py --model evo2_7b      # reproduce Arc's BRCA1 result
+python scripts/03_sae_features.py --model evo2_7b_262k    # Goodfire SAE features
+```
 
 ## Acknowledgements
 
