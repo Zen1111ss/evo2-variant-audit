@@ -14,16 +14,22 @@ set -euo pipefail
 
 ENV_NAME="${ENV_NAME:-evo2}"
 
-if ! command -v conda >/dev/null 2>&1; then
-  echo "conda not found. Load it first (e.g. 'module load devel/miniforge') or install Miniforge." >&2
-  exit 1
+# Use conda if present; otherwise a plain venv (e.g. JupyterHub images).
+if command -v conda >/dev/null 2>&1; then
+  eval "$(conda shell.bash hook)"
+  if ! conda env list | grep -qE "^${ENV_NAME}\s"; then
+    conda create -y -n "${ENV_NAME}" python=3.12
+  fi
+  conda activate "${ENV_NAME}"
+else
+  PY="${PYTHON:-python3}"
+  "$PY" -c 'import sys; assert sys.version_info[:2] in [(3,11),(3,12)], f"Evo 2 needs Python 3.11 or 3.12, found {sys.version}"'
+  VENV="${VENV_DIR:-$HOME/venvs/${ENV_NAME}}"
+  [ -d "$VENV" ] || "$PY" -m venv "$VENV"
+  source "$VENV/bin/activate"
+  echo "Using venv $VENV  (activate later with: source $VENV/bin/activate)"
 fi
-
-eval "$(conda shell.bash hook)"
-if ! conda env list | grep -qE "^${ENV_NAME}\s"; then
-  conda create -y -n "${ENV_NAME}" python=3.12
-fi
-conda activate "${ENV_NAME}"
+pip install -U pip wheel setuptools
 
 # 1) PyTorch built for CUDA 12.8 (versions from the Evo 2 README).
 pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cu128
@@ -44,4 +50,4 @@ if torch.cuda.is_available():
 EOF
 
 echo
-echo "Done. Next: conda activate ${ENV_NAME} && bash scripts/download_brca1.sh"
+echo "Done. Next: bash scripts/download_brca1.sh"
