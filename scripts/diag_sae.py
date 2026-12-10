@@ -6,9 +6,11 @@ evo2_7b_262k, while the paper's known features still fire. Two suspects:
      checkpoint (e.g. evo2_7b_base). 262k already fits far better than 7b.
   2. Activation scaling: Arc's notebook has a commented-out
      ACTIVATION_SCALING_CONSTANT = 2.742088556289673.
-This script tests both, in float32, and prints one table.
+Result (diag_sae.json): neither fixes it. diag_sae2.py then found the real
+cause: huge activations on the first ~8 letters. With SKIP_FIRST = 16 letters
+dropped (now the default here), this script compares checkpoints fairly.
 
-    python scripts/diag_sae.py --models evo2_7b_base evo2_7b_262k
+    python scripts/diag_sae.py --models evo2_7b evo2_7b_262k evo2_7b_base --out results/summaries/diag_sae_skip16.json
 """
 
 import argparse
@@ -21,7 +23,7 @@ import torch
 from evo2_audit.brca1 import load_findlay
 from evo2_audit.model import Evo2Runner
 from evo2_audit.runinfo import write_json
-from evo2_audit.sae import KNOWN_FEATURES, load_sae
+from evo2_audit.sae import KNOWN_FEATURES, SKIP_FIRST, load_sae
 from evo2_audit.sequences import load_chromosome, variant_window
 
 C = 2.742088556289673
@@ -44,7 +46,8 @@ def stats(x, sae):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--models", nargs="+", default=["evo2_7b_base", "evo2_7b_262k"])
+    ap.add_argument("--models", nargs="+", default=["evo2_7b", "evo2_7b_262k", "evo2_7b_base"])
+    ap.add_argument("--skip-first", type=int, default=SKIP_FIRST)
     ap.add_argument("--out", default="results/summaries/diag_sae.json")
     args = ap.parse_args()
     torch.set_grad_enabled(False)
@@ -63,7 +66,7 @@ def main():
             sae = load_sae(device=runner.device, dtype=torch.float32)
         report[m] = {}
         for name, s in seqs.items():
-            x = runner.layer_activations(s, "blocks.26").float()
+            x = runner.layer_activations(s, "blocks.26").float()[args.skip_first:]
             row = {
                 "act_norm_per_letter": round(float(x.norm(dim=1).mean()), 2),
                 "mean_vector_norm": round(float(x.mean(0).norm()), 2),

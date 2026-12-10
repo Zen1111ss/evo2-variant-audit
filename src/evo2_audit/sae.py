@@ -26,6 +26,12 @@ D_MODEL = 4096
 EXPANSION = 8
 K = 64
 
+# Evo 2 puts huge activations on the first letters of every sequence (norm ~1000
+# at position 0, 5-10x normal at positions 1-8; see results/summaries/diag_sae2_*).
+# The SAE cannot reconstruct them and, with BatchTopK, they steal feature slots.
+# We always drop the first SKIP_FIRST positions before encoding.
+SKIP_FIRST = 16
+
 # Features named in the Evo 2 paper / Arc notebook. Used only as sanity checks.
 KNOWN_FEATURES = {
     15680: "coding sequence (CDS)",
@@ -92,3 +98,12 @@ def fraction_variance_explained(x: torch.Tensor, x_hat: torch.Tensor) -> float:
     err = (x - x_hat).pow(2).sum()
     total = (x - x.mean(dim=0, keepdim=True)).pow(2).sum()
     return float(1.0 - err / total)
+
+
+def encode_sequence(sae: "BatchTopKTiedSAE", acts: torch.Tensor, skip_first: int = SKIP_FIRST) -> torch.Tensor:
+    """SAE features for one sequence's activations (length, d), first positions dropped.
+
+    Row i of the result is the letter at position i + skip_first.
+    """
+    x = acts[skip_first:].to(sae.W.device, sae.W.dtype)
+    return sae.encode(x)

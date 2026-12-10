@@ -35,3 +35,21 @@ def test_load_strips_compile_prefix(tmp_path, monkeypatch):
     torch.save(state, tmp_path / "sae.pt")
     sae = load_sae(str(tmp_path / "sae.pt"), device="cpu", dtype=torch.float32)
     assert torch.equal(sae.W, src.W)
+
+
+def test_encode_sequence_drops_first_positions():
+    from evo2_audit.sae import encode_sequence
+
+    sae = BatchTopKTiedSAE(d_in=8, d_hidden=32, k=4)
+    acts = torch.randn(40, 8)
+    assert encode_sequence(sae, acts, skip_first=16).shape == (24, 32)
+
+
+def test_variant_shift_uses_shifted_index_and_rejects_early_variants():
+    from evo2_audit.pipelines import variant_feature_shift
+
+    sae = BatchTopKTiedSAE(d_in=8, d_hidden=32, k=32)
+    a = torch.randn(40, 8)
+    assert variant_feature_shift(a, a.clone(), sae, variant_index=20, skip_first=16) == []
+    with pytest.raises(ValueError):
+        variant_feature_shift(a, a, sae, variant_index=5, skip_first=16)

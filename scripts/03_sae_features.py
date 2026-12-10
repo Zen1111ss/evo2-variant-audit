@@ -27,7 +27,7 @@ from evo2_audit.brca1 import load_findlay
 from evo2_audit.model import Evo2Runner
 from evo2_audit.pipelines import sae_report, variant_feature_shift
 from evo2_audit.runinfo import run_info, write_json
-from evo2_audit.sae import KNOWN_FEATURES, load_sae
+from evo2_audit.sae import KNOWN_FEATURES, SKIP_FIRST, encode_sequence, load_sae
 from evo2_audit.sequences import load_chromosome, variant_window
 
 DATA = Path("data/raw/brca1")
@@ -81,9 +81,10 @@ def main():
         })
         print(f"\n{name} (SGE score {row.score:.2f}) top changes:", shift[:5])
         # keep a small slice around the variant (+-50 letters) as dense arrays for later plots
-        lo, hi = max(0, w.variant_index - 50), w.variant_index + 51
-        feature_dump[name + "|ref"] = sae.encode(a_ref.to(sae.W.dtype))[lo:hi].float().cpu().numpy()
-        feature_dump[name + "|var"] = sae.encode(a_var.to(sae.W.dtype))[lo:hi].float().cpu().numpy()
+        c = w.variant_index - SKIP_FIRST
+        lo, hi = max(0, c - 50), c + 51
+        feature_dump[name + "|ref"] = encode_sequence(sae, a_ref)[lo:hi].float().cpu().numpy()
+        feature_dump[name + "|var"] = encode_sequence(sae, a_var)[lo:hi].float().cpu().numpy()
 
     fves = [report["sequences"]["arc_example_chr17_1kb"]["fraction_variance_explained"]] + [
         v["ref_window_fve"] for v in report["variants"]]

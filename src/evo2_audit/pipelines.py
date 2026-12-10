@@ -46,7 +46,7 @@ def brca1_auroc(scored: pd.DataFrame) -> float:
     return auroc(scored["class"] == "LOF", -scored["evo2_delta_score"])
 
 
-def sae_report(acts, sae, known_features: dict[int, str], top_n: int = 10) -> dict:
+def sae_report(acts, sae, known_features: dict[int, str], top_n: int = 10, skip_first: int | None = None) -> dict:
     """Encode one sequence's layer activations and summarise.
 
     acts: (length, 4096) tensor from layer 26.
@@ -55,10 +55,11 @@ def sae_report(acts, sae, known_features: dict[int, str], top_n: int = 10) -> di
     """
     import torch
 
-    from .sae import fraction_variance_explained
+    from .sae import SKIP_FIRST, fraction_variance_explained
 
+    skip = SKIP_FIRST if skip_first is None else skip_first
     with torch.no_grad():
-        x = acts.to(sae.W.device, sae.W.dtype)
+        x = acts[skip:].to(sae.W.device, sae.W.dtype)
         f = sae.encode(x)
         x_hat = sae.decode(f)
     f32 = f.float()
@@ -66,7 +67,8 @@ def sae_report(acts, sae, known_features: dict[int, str], top_n: int = 10) -> di
     total_by_feature = f32.sum(dim=0)
     top = torch.topk(total_by_feature, top_n)
     return {
-        "length": int(x.shape[0]),
+        "length": int(acts.shape[0]),
+        "skipped_first": skip,
         "fraction_variance_explained": round(fraction_variance_explained(x, x_hat), 4),
         "mean_active_features_per_letter": round(float(active_per_letter.mean()), 2),
         "top_features_by_total_activation": [
@@ -78,7 +80,8 @@ def sae_report(acts, sae, known_features: dict[int, str], top_n: int = 10) -> di
     }
 
 
-def variant_feature_shift(acts_ref, acts_var, sae, variant_index: int, top_n: int = 10) -> list[dict]:
+def variant_feature_shift(acts_ref, acts_var, sae, variant_index: int, top_n: int = 10,
+                          skip_first: int | None = None) -> list[dict]:
     """Features whose activation changes most at the variant letter (var - ref).
 
     This is the Phase 2 idea in miniature: which internal features does one
@@ -86,9 +89,14 @@ def variant_feature_shift(acts_ref, acts_var, sae, variant_index: int, top_n: in
     """
     import torch
 
+    from .sae import SKIP_FIRST, encode_sequence
+
+    skip = SKIP_FIRST if skip_first is None else skip_first
+    if variant_index < skip:
+        raise ValueError(f"variant at window position {variant_index} is inside the skipped first {skip} letters")
     with torch.no_grad():
-        f_ref = sae.encode(acts_ref.to(sae.W.device, sae.W.dtype)).float()[variant_index]
-        f_var = sae.encode(acts_var.to(sae.W.device, sae.W.dtype)).float()[variant_index]
+        f_ref = encode_sequence(sae, acts_ref, skip).float()[variant_index - skip]
+        f_var = encode_sequence(sae, acts_var, skip).float()[variant_index - skip]
     diff = f_var - f_ref
     order = torch.argsort(diff.abs(), descending=True)[:top_n]
     return [
