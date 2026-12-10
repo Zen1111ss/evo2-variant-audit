@@ -14,3 +14,4 @@ python scripts/02_brca1_zero_shot.py --model evo2_7b
 python scripts/03_sae_features.py --model evo2_7b
 python scripts/03_sae_features.py --model evo2_7b_262k
 echo "PHASE 0 DONE  $(date)"
+bash scripts/pack_results.sh
