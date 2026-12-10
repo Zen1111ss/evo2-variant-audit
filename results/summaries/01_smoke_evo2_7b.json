@@ -1,0 +1,30 @@
+{
+  "step": "01_smoke_test",
+  "model": "evo2_7b",
+  "load_seconds": 3.5,
+  "real_ll": -1.3703334331512451,
+  "shuffled_ll": -1.3921979665756226,
+  "checks": {
+    "scores_finite": true,
+    "real_beats_shuffled": true,
+    "layer26_shape_ok": true,
+    "layer26_finite": true
+  },
+  "peak_gpu_memory_gb": 13.7,
+  "run_info": {
+    "time_utc": "2026-12-10T13:39:06+00:00",
+    "git_commit": "8c9833a",
+    "python": "3.12.3",
+    "host": "jupyter-subinstha54",
+    "packages": {
+      "torch": "2.7.1+cu128",
+      "evo2": "0.6.0",
+      "vtx": "1.1.0",
+      "flash-attn": "2.8.0.post2",
+      "transformer-engine": "not installed"
+    },
+    "gpu": "NVIDIA RTX A6000",
+    "gpu_capability": "8.6",
+    "gpu_memory_gb": 50.9
+  }
+}

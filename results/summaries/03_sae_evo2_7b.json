@@ -1,0 +1,287 @@
+{
+  "step": "03_sae_features",
+  "model": "evo2_7b",
+  "sequences": {
+    "arc_example_chr17_1kb": {
+      "length": 1000,
+      "fraction_variance_explained": -1280.4034,
+      "mean_active_features_per_letter": 64.0,
+      "top_features_by_total_activation": [
+        {
+          "feature": 27115,
+          "total": 7476.0
+        },
+        {
+          "feature": 10518,
+          "total": 4436.5
+        },
+        {
+          "feature": 8583,
+          "total": 4029.0
+        },
+        {
+          "feature": 2771,
+          "total": 1957.5
+        },
+        {
+          "feature": 27630,
+          "total": 1914.0
+        },
+        {
+          "feature": 9854,
+          "total": 1606.25
+        },
+        {
+          "feature": 13744,
+          "total": 1532.5
+        },
+        {
+          "feature": 9682,
+          "total": 1426.0
+        },
+        {
+          "feature": 12970,
+          "total": 1374.75
+        },
+        {
+          "feature": 31382,
+          "total": 1354.75
+        }
+      ],
+      "known_features_max_activation": {
+        "15680 (coding sequence (CDS))": 0.0,
+        "28339 (intron)": 81.5,
+        "1050 (exon start)": 0.0,
+        "25666 (exon end)": 0.0
+      }
+    }
+  },
+  "variants": [
+    {
+      "variant": "chr17:41256979A>C",
+      "sge_score": -5.65079506276544,
+      "ref_window_fve": -1465.5554,
+      "ref_window_active_per_letter": 64.0,
+      "top_feature_changes_at_variant": [
+        {
+          "feature": 13657,
+          "ref": 0.0,
+          "var": 2.594,
+          "change": 2.594
+        },
+        {
+          "feature": 26395,
+          "ref": 2.531,
+          "var": 0.0,
+          "change": -2.531
+        },
+        {
+          "feature": 6002,
+          "ref": 0.0,
+          "var": 1.586,
+          "change": 1.586
+        },
+        {
+          "feature": 6320,
+          "ref": 0.0,
+          "var": 1.469,
+          "change": 1.469
+        },
+        {
+          "feature": 7324,
+          "ref": 0.0,
+          "var": 1.359,
+          "change": 1.359
+        },
+        {
+          "feature": 32301,
+          "ref": 1.289,
+          "var": 0.0,
+          "change": -1.289
+        },
+        {
+          "feature": 25333,
+          "ref": 1.164,
+          "var": 0.0,
+          "change": -1.164
+        },
+        {
+          "feature": 29822,
+          "ref": 2.938,
+          "var": 2.422,
+          "change": -0.516
+        },
+        {
+          "feature": 21012,
+          "ref": 2.156,
+          "var": 2.516,
+          "change": 0.359
+        },
+        {
+          "feature": 32710,
+          "ref": 2.969,
+          "var": 2.656,
+          "change": -0.312
+        }
+      ]
+    },
+    {
+      "variant": "chr17:41256978A>C",
+      "sge_score": -4.61233338820576,
+      "ref_window_fve": -1471.5134,
+      "ref_window_active_per_letter": 64.0,
+      "top_feature_changes_at_variant": [
+        {
+          "feature": 26395,
+          "ref": 3.203,
+          "var": 0.0,
+          "change": -3.203
+        },
+        {
+          "feature": 13657,
+          "ref": 0.0,
+          "var": 3.0,
+          "change": 3.0
+        },
+        {
+          "feature": 4189,
+          "ref": 0.0,
+          "var": 2.672,
+          "change": 2.672
+        },
+        {
+          "feature": 7324,
+          "ref": 1.812,
+          "var": 3.875,
+          "change": 2.062
+        },
+        {
+          "feature": 2864,
+          "ref": 1.172,
+          "var": 2.719,
+          "change": 1.547
+        },
+        {
+          "feature": 5255,
+          "ref": 0.0,
+          "var": 1.469,
+          "change": 1.469
+        },
+        {
+          "feature": 32713,
+          "ref": 3.016,
+          "var": 1.57,
+          "change": -1.445
+        },
+        {
+          "feature": 16163,
+          "ref": 0.0,
+          "var": 1.375,
+          "change": 1.375
+        },
+        {
+          "feature": 25133,
+          "ref": 0.0,
+          "var": 1.312,
+          "change": 1.312
+        },
+        {
+          "feature": 6002,
+          "ref": 0.0,
+          "var": 1.203,
+          "change": 1.203
+        }
+      ]
+    },
+    {
+      "variant": "chr17:41199682C>G",
+      "sge_score": -4.59169894132378,
+      "ref_window_fve": -1451.1288,
+      "ref_window_active_per_letter": 64.0,
+      "top_feature_changes_at_variant": [
+        {
+          "feature": 5388,
+          "ref": 0.0,
+          "var": 4.531,
+          "change": 4.531
+        },
+        {
+          "feature": 10917,
+          "ref": 3.094,
+          "var": 0.0,
+          "change": -3.094
+        },
+        {
+          "feature": 14120,
+          "ref": 0.0,
+          "var": 2.594,
+          "change": 2.594
+        },
+        {
+          "feature": 28974,
+          "ref": 2.547,
+          "var": 0.0,
+          "change": -2.547
+        },
+        {
+          "feature": 32250,
+          "ref": 2.5,
+          "var": 0.0,
+          "change": -2.5
+        },
+        {
+          "feature": 19255,
+          "ref": 0.0,
+          "var": 2.062,
+          "change": 2.062
+        },
+        {
+          "feature": 2249,
+          "ref": 0.0,
+          "var": 2.047,
+          "change": 2.047
+        },
+        {
+          "feature": 13657,
+          "ref": 2.016,
+          "var": 0.0,
+          "change": -2.016
+        },
+        {
+          "feature": 9645,
+          "ref": 0.0,
+          "var": 1.547,
+          "change": 1.547
+        },
+        {
+          "feature": 5814,
+          "ref": 0.0,
+          "var": 1.391,
+          "change": 1.391
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "min_fraction_variance_explained": -1471.5134,
+    "fve_above_0.5_rule_of_thumb": false,
+    "sparsity_near_k": true,
+    "known_features_fire": 1
+  },
+  "run_info": {
+    "time_utc": "2026-12-10T15:57:48+00:00",
+    "git_commit": "8c9833a-dirty",
+    "python": "3.12.3",
+    "host": "jupyter-subinstha54",
+    "packages": {
+      "torch": "2.7.1+cu128",
+      "evo2": "0.6.0",
+      "vtx": "1.1.0",
+      "flash-attn": "2.8.0.post2",
+      "transformer-engine": "not installed"
+    },
+    "gpu": "NVIDIA RTX A6000",
+    "gpu_capability": "8.6",
+    "gpu_memory_gb": 50.9
+  }
+}

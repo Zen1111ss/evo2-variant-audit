@@ -13,8 +13,28 @@ import numpy as np
 import torch
 
 
+def _use_bundled_triton_tools() -> None:
+    """Point Triton at the CUDA 12 tools it ships with.
+
+    Some images set TRITON_PTXAS_PATH to a system CUDA 13 toolkit, which
+    Triton 3.3 (used by Evo 2) rejects with 'only support CUDA 10.0 or higher'.
+    """
+    import os
+
+    try:
+        import triton
+    except ImportError:
+        return
+    bin_dir = os.path.join(os.path.dirname(triton.__file__), "backends", "nvidia", "bin")
+    for tool in ("ptxas", "cuobjdump", "nvdisasm"):
+        path = os.path.join(bin_dir, tool)
+        if os.path.isfile(path):
+            os.environ[f"TRITON_{tool.upper()}_PATH"] = path
+
+
 class Evo2Runner:
     def __init__(self, model_name: str = "evo2_7b"):
+        _use_bundled_triton_tools()
         from evo2 import Evo2  # imported here so CPU-only tests never need it
 
         self.model_name = model_name

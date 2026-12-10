@@ -1,0 +1,30 @@
+{
+  "step": "02_brca1_zero_shot",
+  "model": "evo2_7b",
+  "window": 8192,
+  "n_variants": 60,
+  "n_lof": 9,
+  "auroc": 0.8845,
+  "reference_auroc_arc_1b": 0.73,
+  "median_delta": {
+    "FUNC/INT": -0.0006392598152160645,
+    "LOF": -0.003528892993927002
+  },
+  "total_seconds": 192,
+  "run_info": {
+    "time_utc": "2026-12-10T13:42:28+00:00",
+    "git_commit": "8c9833a-dirty",
+    "python": "3.12.3",
+    "host": "jupyter-subinstha54",
+    "packages": {
+      "torch": "2.7.1+cu128",
+      "evo2": "0.6.0",
+      "vtx": "1.1.0",
+      "flash-attn": "2.8.0.post2",
+      "transformer-engine": "not installed"
+    },
+    "gpu": "NVIDIA RTX A6000",
+    "gpu_capability": "8.6",
+    "gpu_memory_gb": 50.9
+  }
+}
