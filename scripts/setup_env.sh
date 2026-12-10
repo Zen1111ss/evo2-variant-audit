@@ -34,12 +34,28 @@ pip install -U pip wheel setuptools
 # 1) PyTorch built for CUDA 12.8 (versions from the Evo 2 README).
 pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cu128
 
-# 2) Flash Attention. Its installer imports these itself (--no-build-isolation
-#    means they must already be in the environment).
-pip install psutil ninja packaging
-# Flash Attention. Usually a prebuilt wheel is found; if it starts compiling
-#    from source it can take 30+ min and needs CUDA nvcc on the PATH.
-pip install flash-attn==2.8.0.post2 --no-build-isolation
+# 2) Flash Attention. Install the prebuilt wheel straight from its GitHub
+#    release: no CUDA toolkit (CUDA_HOME / nvcc) needed, no compiling.
+#    Falls back to pip's own route if the direct wheel can't be used.
+pip install psutil ninja packaging einops
+FA_VER=2.8.0.post2
+PYTAG=$(python -c 'import sys; print(f"cp{sys.version_info[0]}{sys.version_info[1]}")')
+TORCH_MM=$(python -c 'import torch; print(".".join(torch.__version__.split("+")[0].split(".")[:2]))')
+ABI=$(python -c 'import torch; print(str(torch._C._GLIBCXX_USE_CXX11_ABI).upper())')
+OTHER=$([ "$ABI" = TRUE ] && echo FALSE || echo TRUE)
+fa_ok() { python -c 'import flash_attn, flash_attn_2_cuda' 2>/dev/null; }
+if ! fa_ok; then
+  for abi in "$ABI" "$OTHER"; do
+    url="https://github.com/Dao-AILab/flash-attention/releases/download/v${FA_VER}/flash_attn-${FA_VER}+cu12torch${TORCH_MM}cxx11abi${abi}-${PYTAG}-${PYTAG}-linux_x86_64.whl"
+    echo "Trying prebuilt flash-attn: $url"
+    pip install --no-deps --force-reinstall "$url" && fa_ok && break
+  done
+fi
+if ! fa_ok; then
+  echo "Prebuilt wheel did not work; trying pip build (needs CUDA_HOME/nvcc)."
+  pip install "flash-attn==${FA_VER}" --no-build-isolation
+fi
+fa_ok && echo "flash-attn OK" || { echo "flash-attn FAILED"; exit 1; }
 
 # 3) Evo 2 itself, then this project with its extras.
 pip install evo2
