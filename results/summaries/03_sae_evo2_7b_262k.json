@@ -4,53 +4,54 @@
   "sequences": {
     "arc_example_chr17_1kb": {
       "length": 1000,
-      "fraction_variance_explained": -60.7147,
+      "skipped_first": 16,
+      "fraction_variance_explained": 0.6341,
       "mean_active_features_per_letter": 64.0,
       "top_features_by_total_activation": [
         {
           "feature": 32710,
-          "total": 9792.516
-        },
-        {
-          "feature": 13657,
-          "total": 1533.156
+          "total": 9548.156
         },
         {
           "feature": 8583,
-          "total": 1440.609
+          "total": 1724.094
+        },
+        {
+          "feature": 13657,
+          "total": 1505.738
         },
         {
           "feature": 5814,
-          "total": 1282.188
+          "total": 1281.258
         },
         {
           "feature": 17323,
-          "total": 1268.312
-        },
-        {
-          "feature": 27115,
-          "total": 1036.75
-        },
-        {
-          "feature": 11843,
-          "total": 975.562
+          "total": 1271.559
         },
         {
           "feature": 9266,
-          "total": 935.531
+          "total": 1229.586
         },
         {
-          "feature": 16115,
-          "total": 899.141
+          "feature": 23466,
+          "total": 1173.039
         },
         {
-          "feature": 26395,
-          "total": 866.422
+          "feature": 17246,
+          "total": 1148.531
+        },
+        {
+          "feature": 11843,
+          "total": 1124.383
+        },
+        {
+          "feature": 5641,
+          "total": 1115.859
         }
       ],
       "known_features_max_activation": {
-        "15680 (coding sequence (CDS))": 17.75,
-        "28339 (intron)": 8.562,
+        "15680 (coding sequence (CDS))": 1.508,
+        "28339 (intron)": 3.906,
         "1050 (exon start)": 0.0,
         "25666 (exon end)": 5.094
       }
@@ -60,7 +61,7 @@
     {
       "variant": "chr17:41256979A>C",
       "sge_score": -5.65079506276544,
-      "ref_window_fve": -7.7243,
+      "ref_window_fve": 0.7778,
       "ref_window_active_per_letter": 64.0,
       "top_feature_changes_at_variant": [
         {
@@ -118,17 +119,17 @@
           "change": 0.941
         },
         {
-          "feature": 29196,
+          "feature": 16475,
           "ref": 0.0,
-          "var": 0.922,
-          "change": 0.922
+          "var": 0.887,
+          "change": 0.887
         }
       ]
     },
     {
       "variant": "chr17:41256978A>C",
       "sge_score": -4.61233338820576,
-      "ref_window_fve": -10.6435,
+      "ref_window_fve": 0.7777,
       "ref_window_active_per_letter": 64.0,
       "top_feature_changes_at_variant": [
         {
@@ -156,12 +157,6 @@
           "change": 2.375
         },
         {
-          "feature": 27606,
-          "ref": 1.477,
-          "var": 0.0,
-          "change": -1.477
-        },
-        {
           "feature": 5255,
           "ref": 0.0,
           "var": 1.438,
@@ -180,23 +175,29 @@
           "change": -1.344
         },
         {
-          "feature": 22856,
-          "ref": 1.227,
-          "var": 0.0,
-          "change": -1.227
-        },
-        {
           "feature": 6320,
           "ref": 3.156,
           "var": 4.344,
           "change": 1.188
+        },
+        {
+          "feature": 3838,
+          "ref": 1.172,
+          "var": 0.0,
+          "change": -1.172
+        },
+        {
+          "feature": 8044,
+          "ref": 0.0,
+          "var": 1.078,
+          "change": 1.078
         }
       ]
     },
     {
       "variant": "chr17:41199682C>G",
       "sge_score": -4.59169894132378,
-      "ref_window_fve": -16.413,
+      "ref_window_fve": 0.7528,
       "ref_window_active_per_letter": 64.0,
       "top_feature_changes_at_variant": [
         {
@@ -263,14 +264,14 @@
     }
   ],
   "checks": {
-    "min_fraction_variance_explained": -60.7147,
-    "fve_above_0.5_rule_of_thumb": false,
+    "min_fraction_variance_explained": 0.6341,
+    "fve_above_0.5_rule_of_thumb": true,
     "sparsity_near_k": true,
     "known_features_fire": 3
   },
   "run_info": {
-    "time_utc": "2026-12-10T15:58:11+00:00",
-    "git_commit": "8c9833a-dirty",
+    "time_utc": "2026-12-11T08:25:19+00:00",
+    "git_commit": "b28ef7d-dirty",
     "python": "3.12.3",
     "host": "jupyter-subinstha54",
     "packages": {

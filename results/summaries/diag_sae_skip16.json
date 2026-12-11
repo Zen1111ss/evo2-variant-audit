@@ -1,0 +1,236 @@
+{
+  "evo2_7b": {
+    "arc_example_1kb": {
+      "act_norm_per_letter": 20.38,
+      "mean_vector_norm": 10.47,
+      "max_abs_value": 8.56,
+      "raw": {
+        "fve_centered": 0.5582,
+        "rel_err_uncentered": 0.3261,
+        "cos_x_xhat": 0.8207,
+        "known_max": {
+          "15680": 2.22,
+          "28339": 3.56,
+          "1050": 0.0,
+          "25666": 5.83
+        }
+      },
+      "times_C": {
+        "fve_centered": 0.2734,
+        "rel_err_uncentered": 0.5363,
+        "cos_x_xhat": 0.7698,
+        "known_max": {
+          "15680": 5.23,
+          "28339": 11.62,
+          "1050": 0.0,
+          "25666": 16.51
+        }
+      },
+      "divided_by_C": {
+        "fve_centered": 0.233,
+        "rel_err_uncentered": 0.5661,
+        "cos_x_xhat": 0.6558,
+        "known_max": {
+          "15680": 1.12,
+          "28339": 0.62,
+          "1050": 0.0,
+          "25666": 1.94
+        }
+      }
+    },
+    "brca1_window_8kb": {
+      "act_norm_per_letter": 22.01,
+      "mean_vector_norm": 7.91,
+      "max_abs_value": 9.06,
+      "raw": {
+        "fve_centered": 0.6858,
+        "rel_err_uncentered": 0.2747,
+        "cos_x_xhat": 0.8348,
+        "known_max": {
+          "15680": 1.48,
+          "28339": 4.02,
+          "1050": 0.76,
+          "25666": 3.65
+        }
+      },
+      "times_C": {
+        "fve_centered": 0.4549,
+        "rel_err_uncentered": 0.4765,
+        "cos_x_xhat": 0.7901,
+        "known_max": {
+          "15680": 3.21,
+          "28339": 12.88,
+          "1050": 0.0,
+          "25666": 10.53
+        }
+      },
+      "divided_by_C": {
+        "fve_centered": 0.4038,
+        "rel_err_uncentered": 0.5213,
+        "cos_x_xhat": 0.6605,
+        "known_max": {
+          "15680": 0.85,
+          "28339": 0.78,
+          "1050": 0.0,
+          "25666": 1.14
+        }
+      }
+    }
+  },
+  "evo2_7b_262k": {
+    "arc_example_1kb": {
+      "act_norm_per_letter": 20.02,
+      "mean_vector_norm": 11.42,
+      "max_abs_value": 9.44,
+      "raw": {
+        "fve_centered": 0.6342,
+        "rel_err_uncentered": 0.2481,
+        "cos_x_xhat": 0.8647,
+        "known_max": {
+          "15680": 1.51,
+          "28339": 3.9,
+          "1050": 0.0,
+          "25666": 5.11
+        }
+      },
+      "times_C": {
+        "fve_centered": 0.2698,
+        "rel_err_uncentered": 0.4952,
+        "cos_x_xhat": 0.8095,
+        "known_max": {
+          "15680": 3.29,
+          "28339": 12.57,
+          "1050": 0.0,
+          "25666": 14.54
+        }
+      },
+      "divided_by_C": {
+        "fve_centered": 0.2722,
+        "rel_err_uncentered": 0.4935,
+        "cos_x_xhat": 0.7043,
+        "known_max": {
+          "15680": 0.86,
+          "28339": 0.74,
+          "1050": 0.0,
+          "25666": 1.67
+        }
+      }
+    },
+    "brca1_window_8kb": {
+      "act_norm_per_letter": 22.36,
+      "mean_vector_norm": 8.21,
+      "max_abs_value": 10.06,
+      "raw": {
+        "fve_centered": 0.7121,
+        "rel_err_uncentered": 0.2501,
+        "cos_x_xhat": 0.8468,
+        "known_max": {
+          "15680": 1.44,
+          "28339": 4.45,
+          "1050": 0.75,
+          "25666": 1.59
+        }
+      },
+      "times_C": {
+        "fve_centered": 0.4636,
+        "rel_err_uncentered": 0.4661,
+        "cos_x_xhat": 0.8002,
+        "known_max": {
+          "15680": 0.0,
+          "28339": 14.08,
+          "1050": 0.0,
+          "25666": 4.88
+        }
+      },
+      "divided_by_C": {
+        "fve_centered": 0.4341,
+        "rel_err_uncentered": 0.4917,
+        "cos_x_xhat": 0.679,
+        "known_max": {
+          "15680": 0.84,
+          "28339": 0.94,
+          "1050": 0.0,
+          "25666": 0.39
+        }
+      }
+    }
+  },
+  "evo2_7b_base": {
+    "arc_example_1kb": {
+      "act_norm_per_letter": 20.61,
+      "mean_vector_norm": 12.06,
+      "max_abs_value": 10.81,
+      "raw": {
+        "fve_centered": 0.5747,
+        "rel_err_uncentered": 0.2811,
+        "cos_x_xhat": 0.8489,
+        "known_max": {
+          "15680": 1.82,
+          "28339": 3.81,
+          "1050": 0.0,
+          "25666": 4.18
+        }
+      },
+      "times_C": {
+        "fve_centered": 0.1383,
+        "rel_err_uncentered": 0.5695,
+        "cos_x_xhat": 0.7863,
+        "known_max": {
+          "15680": 4.13,
+          "28339": 12.3,
+          "1050": 0.0,
+          "25666": 11.99
+        }
+      },
+      "divided_by_C": {
+        "fve_centered": 0.247,
+        "rel_err_uncentered": 0.4977,
+        "cos_x_xhat": 0.7059,
+        "known_max": {
+          "15680": 0.97,
+          "28339": 0.71,
+          "1050": 0.0,
+          "25666": 1.33
+        }
+      }
+    },
+    "brca1_window_8kb": {
+      "act_norm_per_letter": 23.64,
+      "mean_vector_norm": 9.0,
+      "max_abs_value": 11.31,
+      "raw": {
+        "fve_centered": 0.6556,
+        "rel_err_uncentered": 0.2959,
+        "cos_x_xhat": 0.8226,
+        "known_max": {
+          "15680": 1.42,
+          "28339": 4.44,
+          "1050": 0.9,
+          "25666": 3.42
+        }
+      },
+      "times_C": {
+        "fve_centered": 0.4228,
+        "rel_err_uncentered": 0.4958,
+        "cos_x_xhat": 0.7767,
+        "known_max": {
+          "15680": 0.0,
+          "28339": 14.05,
+          "1050": 0.0,
+          "25666": 9.9
+        }
+      },
+      "divided_by_C": {
+        "fve_centered": 0.4091,
+        "rel_err_uncentered": 0.5076,
+        "cos_x_xhat": 0.6723,
+        "known_max": {
+          "15680": 0.83,
+          "28339": 0.94,
+          "1050": 0.0,
+          "25666": 1.06
+        }
+      }
+    }
+  }
+}

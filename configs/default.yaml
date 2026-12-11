@@ -1,7 +1,7 @@
 # Default run settings. Override per experiment with a copy of this file.
 model:
-  name: evo2_7b          # scoring model; Phase 0 checks whether evo2_7b_262k is needed instead
-  sae_model: evo2_7b_262k  # model Arc's SAE notebook pairs with the Goodfire SAE
+  name: evo2_7b_262k     # ONE model for scoring and SAE features (Phase 0 decision, see docs/phase0.md)
+  sae_skip_first: 16     # drop first 16 positions before SAE encoding (massive early activations)
   sae_layer: blocks.26   # hook point of the public Goodfire SAE
 window:
   length: 8192           # DNA letters around each variant

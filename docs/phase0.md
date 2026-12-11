@@ -77,3 +77,21 @@ git add results/summaries/*.json && git commit -m "Phase 0 results on <GPU name>
 ```
 
 Send me the three JSON files (or paste them) and we read them together before Phase 1.
+
+## Phase 0 outcome (10-11 Dec 2026, RTX A6000)
+
+| Check | Result |
+|---|---|
+| Smoke test (evo2_7b) | all checks pass, 13.7 GB peak GPU memory |
+| BRCA1 zero-shot, evo2_7b, n = 3,893 | **AUROC 0.877** (Arc's 1B notebook: 0.73) |
+| SAE reconstruction, raw | FVE -61 to -1280: broken |
+| Cause | huge activations at the first positions (norm ~1040 at position 0, 100-220 at 1-8, median ~20) |
+| Fix | drop the first 16 positions before encoding (`SKIP_FIRST`) |
+| SAE fit after fix, FVE (1 kb / 8 kb) | evo2_7b 0.56 / 0.69, **evo2_7b_262k 0.63 / 0.71**, evo2_7b_base 0.57 / 0.66 |
+| Variant-level features | same top features change at the variant letter in 7b and 262k |
+
+Decision: use **evo2_7b_262k** for both scoring and features from Phase 1 on (best SAE
+fit, and the model Arc pairs with this SAE). BRCA1 is rescored with it as part of
+Phase 1. Limitation to report: the SAE explains ~65-75% of layer-26 variance; a
+splice-in test (replace activations with SAE reconstructions, measure the change in
+Evo 2 scores) is planned for Phase 3.

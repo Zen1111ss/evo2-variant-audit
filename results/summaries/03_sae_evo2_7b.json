@@ -4,55 +4,56 @@
   "sequences": {
     "arc_example_chr17_1kb": {
       "length": 1000,
-      "fraction_variance_explained": -1280.4034,
+      "skipped_first": 16,
+      "fraction_variance_explained": 0.5581,
       "mean_active_features_per_letter": 64.0,
       "top_features_by_total_activation": [
         {
-          "feature": 27115,
-          "total": 7476.0
+          "feature": 32710,
+          "total": 8635.078
         },
         {
-          "feature": 10518,
-          "total": 4436.5
+          "feature": 13657,
+          "total": 1490.949
+        },
+        {
+          "feature": 11843,
+          "total": 1322.32
+        },
+        {
+          "feature": 5814,
+          "total": 1294.055
+        },
+        {
+          "feature": 17323,
+          "total": 1250.082
+        },
+        {
+          "feature": 17246,
+          "total": 1124.547
+        },
+        {
+          "feature": 23466,
+          "total": 938.484
         },
         {
           "feature": 8583,
-          "total": 4029.0
+          "total": 917.633
         },
         {
-          "feature": 2771,
-          "total": 1957.5
+          "feature": 6134,
+          "total": 864.734
         },
         {
-          "feature": 27630,
-          "total": 1914.0
-        },
-        {
-          "feature": 9854,
-          "total": 1606.25
-        },
-        {
-          "feature": 13744,
-          "total": 1532.5
-        },
-        {
-          "feature": 9682,
-          "total": 1426.0
-        },
-        {
-          "feature": 12970,
-          "total": 1374.75
-        },
-        {
-          "feature": 31382,
-          "total": 1354.75
+          "feature": 26395,
+          "total": 856.75
         }
       ],
       "known_features_max_activation": {
-        "15680 (coding sequence (CDS))": 0.0,
-        "28339 (intron)": 81.5,
+        "15680 (coding sequence (CDS))": 2.219,
+        "28339 (intron)": 3.562,
         "1050 (exon start)": 0.0,
-        "25666 (exon end)": 0.0
+        "25666 (exon end)": 5.812
       }
     }
   },
@@ -60,7 +61,7 @@
     {
       "variant": "chr17:41256979A>C",
       "sge_score": -5.65079506276544,
-      "ref_window_fve": -1465.5554,
+      "ref_window_fve": 0.7457,
       "ref_window_active_per_letter": 64.0,
       "top_feature_changes_at_variant": [
         {
@@ -82,53 +83,53 @@
           "change": 1.586
         },
         {
-          "feature": 6320,
-          "ref": 0.0,
-          "var": 1.469,
-          "change": 1.469
-        },
-        {
           "feature": 7324,
           "ref": 0.0,
           "var": 1.359,
           "change": 1.359
         },
         {
-          "feature": 32301,
-          "ref": 1.289,
+          "feature": 10917,
+          "ref": 0.0,
+          "var": 1.008,
+          "change": 1.008
+        },
+        {
+          "feature": 846,
+          "ref": 0.973,
           "var": 0.0,
-          "change": -1.289
+          "change": -0.973
         },
         {
-          "feature": 25333,
-          "ref": 1.164,
+          "feature": 22077,
+          "ref": 0.883,
           "var": 0.0,
-          "change": -1.164
+          "change": -0.883
         },
         {
-          "feature": 29822,
-          "ref": 2.938,
-          "var": 2.422,
-          "change": -0.516
+          "feature": 9473,
+          "ref": 0.0,
+          "var": 0.801,
+          "change": 0.801
         },
         {
-          "feature": 21012,
-          "ref": 2.156,
-          "var": 2.516,
-          "change": 0.359
+          "feature": 578,
+          "ref": 0.0,
+          "var": 0.773,
+          "change": 0.773
         },
         {
-          "feature": 32710,
-          "ref": 2.969,
-          "var": 2.656,
-          "change": -0.312
+          "feature": 22633,
+          "ref": 0.762,
+          "var": 0.0,
+          "change": -0.762
         }
       ]
     },
     {
       "variant": "chr17:41256978A>C",
       "sge_score": -4.61233338820576,
-      "ref_window_fve": -1471.5134,
+      "ref_window_fve": 0.7447,
       "ref_window_active_per_letter": 64.0,
       "top_feature_changes_at_variant": [
         {
@@ -144,16 +145,16 @@
           "change": 3.0
         },
         {
-          "feature": 4189,
-          "ref": 0.0,
-          "var": 2.672,
-          "change": 2.672
-        },
-        {
           "feature": 7324,
           "ref": 1.812,
           "var": 3.875,
           "change": 2.062
+        },
+        {
+          "feature": 4189,
+          "ref": 0.945,
+          "var": 2.672,
+          "change": 1.727
         },
         {
           "feature": 2864,
@@ -174,12 +175,6 @@
           "change": -1.445
         },
         {
-          "feature": 16163,
-          "ref": 0.0,
-          "var": 1.375,
-          "change": 1.375
-        },
-        {
           "feature": 25133,
           "ref": 0.0,
           "var": 1.312,
@@ -190,13 +185,19 @@
           "ref": 0.0,
           "var": 1.203,
           "change": 1.203
+        },
+        {
+          "feature": 8044,
+          "ref": 0.0,
+          "var": 1.195,
+          "change": 1.195
         }
       ]
     },
     {
       "variant": "chr17:41199682C>G",
       "sge_score": -4.59169894132378,
-      "ref_window_fve": -1451.1288,
+      "ref_window_fve": 0.7211,
       "ref_window_active_per_letter": 64.0,
       "top_feature_changes_at_variant": [
         {
@@ -224,12 +225,6 @@
           "change": -2.547
         },
         {
-          "feature": 32250,
-          "ref": 2.5,
-          "var": 0.0,
-          "change": -2.5
-        },
-        {
           "feature": 19255,
           "ref": 0.0,
           "var": 2.062,
@@ -248,6 +243,12 @@
           "change": -2.016
         },
         {
+          "feature": 32250,
+          "ref": 2.5,
+          "var": 0.859,
+          "change": -1.641
+        },
+        {
           "feature": 9645,
           "ref": 0.0,
           "var": 1.547,
@@ -263,14 +264,14 @@
     }
   ],
   "checks": {
-    "min_fraction_variance_explained": -1471.5134,
-    "fve_above_0.5_rule_of_thumb": false,
+    "min_fraction_variance_explained": 0.5581,
+    "fve_above_0.5_rule_of_thumb": true,
     "sparsity_near_k": true,
-    "known_features_fire": 1
+    "known_features_fire": 3
   },
   "run_info": {
-    "time_utc": "2026-12-10T15:57:48+00:00",
-    "git_commit": "8c9833a-dirty",
+    "time_utc": "2026-12-11T08:24:55+00:00",
+    "git_commit": "b28ef7d-dirty",
     "python": "3.12.3",
     "host": "jupyter-subinstha54",
     "packages": {
