@@ -1,0 +1,14 @@
+consequence,benign,pathogenic,total,pct_pathogenic
+synonymous,187153,353,187506,0.2
+intronic,96084,1459,97543,1.5
+missense,43142,25349,68491,37.0
+nonsense,244,26289,26533,99.1
+splice_site,151,13162,13313,98.9
+utr3,9238,24,9262,0.3
+utr5,3278,61,3339,1.8
+none,1988,89,2077,4.3
+start_lost,89,681,770,88.4
+upstream,186,1,187,0.5
+noncoding_transcript,115,16,131,12.2
+stop_lost,34,57,91,62.6
+downstream,22,0,22,0.0
